@@ -319,7 +319,70 @@ To make failures obvious and actionable, classify them as "Decepticons":
 
 ---
 
-## 5. Workflow Loop (The Autobot Cycle)
+## 5. Human Alignment Gate (Required)
+
+All BD/MRD/PRD/SA/SD/E2E documents are part of the "strategy and governance system"
+and must be aligned with Human (Optimus Prime) before they become valid.
+
+### 5.1 What is "Alignment"?
+
+Alignment does NOT mean the AI finished thinking on its own.
+It means **Human has explicitly stated approval at least once**, with a traceable record.
+
+Acceptable alignment forms include:
+- Clear confirmation in conversation: "Approved / OK / Yes" recorded in `memory/sessions/`
+- Written in Data Track (`orders/`): "Human confirmed" with confirmation date
+- Human approval via PR/Issue comment (with reference link)
+
+### 5.2 Alignment Requirements
+
+At least ONE of the following must be satisfied for a document to be valid:
+
+| Method | Description |
+|--------|-------------|
+| **Document Approval Block** | Document footer contains `Approval` section with Human approval record |
+| **Data Track Record** | Corresponding Data Track (`orders/`) records Human approval |
+| **Session Record** | `memory/sessions/` contains "alignment record" summary (with timestamp and decision) |
+
+### 5.3 Handling Unapproved Documents
+
+BD/MRD/PRD/SA/SD/E2E documents without Human alignment are treated as:
+
+- **`DRAFT` (not finalized)**
+- Cannot be used as implementation basis
+- Cannot drive `code/` modifications
+- Cannot trigger Data Track issuance
+
+> ⚠️ **Iron Rule: No Approval on PRD/SD = No Data Track = No Code Changes.**
+
+### 5.4 Why This Gate?
+
+- Prevents AI from "self-entertaining" and strategy drift
+- Ensures responsibility attribution (decisions belong to Human)
+- Makes the system governable, auditable, and traceable
+
+### 5.5 Document Approval Block Format
+
+All specification documents (BD/MRD/PRD/SA/SD/E2E) must include at the end:
+
+```markdown
+---
+
+## Approval
+
+| Field | Value |
+|-------|-------|
+| **Status** | DRAFT / APPROVED |
+| **Approved by** | <Human name> |
+| **Approved at** | YYYY-MM-DD |
+| **Reference** | <track id / issue link / session id> |
+```
+
+Only documents with Status `APPROVED` can be used as Data Track basis.
+
+---
+
+## 6. Workflow Loop (The Autobot Cycle)
 
 1. **Optimus defines mission** (goal + constraints)
 2. **Prowl clarifies** requirements one-by-one (no guessing)
@@ -333,7 +396,7 @@ To make failures obvious and actionable, classify them as "Decepticons":
 
 ---
 
-## 6. File Governance
+## 7. File Governance
 
 ### Constitutional Files (Read-only unless Human approves)
 
@@ -362,7 +425,7 @@ To make failures obvious and actionable, classify them as "Decepticons":
 
 ---
 
-## 7. Efficiency Rules (Energon Discipline)
+## 8. Efficiency Rules (Energon Discipline)
 
 - prefer diffs/patches over rewriting full files
 - keep outputs proportional to task scope
@@ -372,7 +435,7 @@ To make failures obvious and actionable, classify them as "Decepticons":
 
 ---
 
-## 8. Minimal "Digital Clock" Demo Flow (Human → Prowl → Spec)
+## 9. Minimal "Digital Clock" Demo Flow (Human → Prowl → Spec)
 
 **Human (Optimus Prime):**
 
@@ -406,7 +469,7 @@ Only after confirmation:
 
 ---
 
-## 9. Versioning Policy
+## 10. Versioning Policy
 
 - Major changes must update version number
 - All changes must remain compatible with ALLSPARK
@@ -414,7 +477,7 @@ Only after confirmation:
 
 ---
 
-## 10. Final Note
+## 11. Final Note
 
 This framework is designed to be copied into other domains:
 
